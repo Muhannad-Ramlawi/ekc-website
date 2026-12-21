@@ -368,3 +368,8 @@ form .btn{justify-self:start;grid-column:1/-1}
  .v-c .meta{margin-top:0}
  .v-c.dark .screen{padding:34px 20px 40px}
 }
+.v-c .split{grid-template-columns:1fr;gap:36px}
+.v-c .duo{max-width:640px}
+.v-c .duo img:last-child{margin-bottom:0}
+.v-c .sheet .no{font-size:clamp(110px,13vw,200px)}
+.v-c .app{overflow-x:clip}
