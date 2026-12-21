@@ -78,3 +78,21 @@
     note.hidden = false; note.textContent = f.dataset.ok;
   });
 }
+
+// photo panels on the home page (option D): the open panel moves on every few seconds, and a hover or focus opens a panel
+{
+  const acc = document.querySelector('.acc');
+  if (acc) {
+    const ps = [...acc.querySelectorAll('.ap')];
+    let i = 0, hold = false, t;
+    const open = n => { ps.forEach((p, k) => p.classList.toggle('on', k === n)); i = n; };
+    const tick = () => { clearTimeout(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setTimeout(() => { if (!hold) open((i + 1) % ps.length); tick(); }, 6000); };
+    ps.forEach((p, k) => {
+      p.addEventListener('mouseenter', () => { hold = true; open(k); });
+      p.addEventListener('focus', () => { hold = true; open(k); });
+      p.addEventListener('click', e => { if (!p.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); open(k); } }, true);
+    });
+    acc.addEventListener('mouseleave', () => { hold = false; tick(); });
+    tick();
+  }
+}

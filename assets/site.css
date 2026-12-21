@@ -1,4 +1,5 @@
 /* EKC website, design 2: numbered map sheets */
+.brand .wm,.ubar,.fcols{display:none}
 :root{
  --navy:#1d2433;--navy2:#252b3a;--ink:#131824;--or:#f47920;--or2:#d9661a;--sky:#7cc4f0;
  --paper:#f3f1ec;--card:#fffdf9;--line:#d8d3c8;--muted:#5b6374;
