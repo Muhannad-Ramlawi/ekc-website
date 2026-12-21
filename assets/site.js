@@ -1,62 +1,61 @@
 {
-  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  root.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // mobile menu
-  const mt = document.querySelector('.mt'), nav = document.querySelector('header nav');
-  if (mt && nav) {
-    mt.addEventListener('click', () => {
-      const on = nav.classList.toggle('on');
-      mt.setAttribute('aria-expanded', on);
-    });
-    nav.addEventListener('click', e => { if (e.target.closest('a')) nav.classList.remove('on'); });
-  }
-
-  // reveal on scroll
-  const items = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    items.forEach(el => io.observe(el));
-  } else items.forEach(el => el.classList.add('in'));
-
-  // topographic contour lines behind dark heroes
-  const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-  document.querySelectorAll('svg.topo').forEach((svg, n) => {
-    const r = rnd(97 + n * 13);
-    const centers = [[1250, 420], [120, 680], [640, 120]];
-    let d = '';
-    centers.forEach(([cx, cy], ci) => {
-      const ph = [r() * 6.28, r() * 6.28, r() * 6.28];
-      for (let k = 1; k <= 16; k++) {
-        const base = 22 * k + ci * 4;
-        let p = '';
-        for (let i = 0; i <= 72; i++) {
-          const a = i / 72 * Math.PI * 2;
-          const w = 1 + 0.18 * Math.sin(3 * a + ph[0] + k * 0.15) + 0.1 * Math.sin(5 * a + ph[1]) + 0.06 * Math.sin(2 * a + ph[2] + k * 0.3);
-          const x = cx + Math.cos(a) * base * w * 1.25, y = cy + Math.sin(a) * base * w;
-          p += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-        }
-        d += p + 'Z';
-      }
-    });
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', d);
-    svg.appendChild(path);
+  // phone menu
+  const mt = document.querySelector('.mt'), nav = document.getElementById('sheets');
+  if (mt && nav) mt.addEventListener('click', () => {
+    const on = nav.classList.toggle('on');
+    mt.setAttribute('aria-expanded', on);
   });
+
+  // page-to-page: slide the sheet out before going to the next one
+  const go = href => {
+    if (reduce) { location.href = href; return; }
+    root.classList.add('leave');
+    setTimeout(() => { location.href = href; }, 200);
+  };
+  addEventListener('pageshow', () => root.classList.remove('leave'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+    const href = a.getAttribute('href');
+    if (/^(https?:|mailto:|tel:|#)/.test(href)) return;
+    e.preventDefault(); go(a.href);
+  });
+
+  // keyboard arrows and swipes move between pages
+  const rtl = root.dir === 'rtl';
+  const nextA = document.querySelector('.pager a.next'), prevA = document.querySelector('.pager a.prev');
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select,button') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (document.querySelector('.lb.on')) return;
+    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === fwd && nextA) go(nextA.href);
+    if (e.key === back && prevA) go(prevA.href);
+  });
+  let sx = null, sy = null;
+  addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (sx === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) < 90 || Math.abs(dx) < Math.abs(dy) * 2) return;
+    if (e.target.closest('.filters,form,.gal')) return;
+    const toNext = rtl ? dx > 0 : dx < 0;
+    const a = toNext ? nextA : prevA; if (a) go(a.href);
+  }, { passive: true });
 
   // project filters
   const fbar = document.querySelector('.filters');
-  if (fbar) {
-    fbar.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      fbar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      const s = b.dataset.f;
-      document.querySelectorAll('.pgrid .pc').forEach(c => { c.hidden = s !== 'all' && c.dataset.s !== s; });
-    });
-  }
+  if (fbar) fbar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fbar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const s = b.dataset.f;
+    document.querySelectorAll('.pgrid .pc').forEach(c => { c.hidden = s !== 'all' && c.dataset.s !== s; });
+  });
 
-  // lightbox for project photos
+  // photo lightbox
   const lb = document.querySelector('.lb');
   if (lb) {
     const im = lb.querySelector('img');
@@ -75,7 +74,25 @@
     const note = document.getElementById('fnote');
     if (!v('f-name') || !v('f-email') || !v('f-msg')) { note.hidden = false; note.textContent = f.dataset.req; return; }
     const body = v('f-msg') + '\n\n' + v('f-name') + (v('f-company') ? ', ' + v('f-company') : '') + '\n' + v('f-email');
-    location.href = 'mailto:Info@ekc.net?subject=' + encodeURIComponent(f.dataset.subj + ' – ' + v('f-name')) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:info@ekc-egypt.com?subject=' + encodeURIComponent(f.dataset.subj + ' – ' + v('f-name')) + '&body=' + encodeURIComponent(body);
     note.hidden = false; note.textContent = f.dataset.ok;
   });
+}
+
+// photo panels on the home page (option D): the open panel moves on every few seconds, and a hover or focus opens a panel
+{
+  const acc = document.querySelector('.acc');
+  if (acc) {
+    const ps = [...acc.querySelectorAll('.ap')];
+    let i = 0, hold = false, t;
+    const open = n => { ps.forEach((p, k) => p.classList.toggle('on', k === n)); i = n; };
+    const tick = () => { clearTimeout(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setTimeout(() => { if (!hold) open((i + 1) % ps.length); tick(); }, 6000); };
+    ps.forEach((p, k) => {
+      p.addEventListener('mouseenter', () => { hold = true; open(k); });
+      p.addEventListener('focus', () => { hold = true; open(k); });
+      p.addEventListener('click', e => { if (!p.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); open(k); } }, true);
+    });
+    acc.addEventListener('mouseleave', () => { hold = false; tick(); });
+    tick();
+  }
 }
