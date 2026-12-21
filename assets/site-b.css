@@ -302,6 +302,8 @@ form .btn{justify-self:start;grid-column:1/-1}
 .pin .s{font:500 13.5px var(--body);fill:#a9b1c1}
 @media (max-width:820px){.wmap{padding:18px 14px 10px;margin-inline:-6px}.pin text{font-size:24px}.pin .s{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.wmap .arc,.pin .pulse{animation:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn[disabled]{opacity:.6;cursor:wait}
 
 /* ===== Option B: Blueprint — every sheet is a dark technical drawing ===== */
 .v-b{--paper:#0e2341;--card:rgba(255,255,255,.035);--line:rgba(190,215,245,.26);--muted:#9fb6d3;--ink:#e6eef9;--navy:#081a33;--navy2:#0b2140}

@@ -302,6 +302,8 @@ form .btn{justify-self:start;grid-column:1/-1}
 .pin .s{font:500 13.5px var(--body);fill:#a9b1c1}
 @media (max-width:820px){.wmap{padding:18px 14px 10px;margin-inline:-6px}.pin text{font-size:24px}.pin .s{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.wmap .arc,.pin .pulse{animation:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn[disabled]{opacity:.6;cursor:wait}
 
 /* ===== Option C: Split screen — an orange title panel stays put while the page content moves ===== */
 .v-c{--paper:#ffffff;--card:#f7f5f1;--line:#e3ddd2}

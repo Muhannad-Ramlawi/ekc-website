@@ -66,16 +66,30 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
   }
 
-  // contact form: opens the visitor's email app with the message filled in
+  // contact form: sends the message to info@ekc-egypt.com through FormSubmit; if that fails, opens the visitor's email app instead
   const f = document.getElementById('cform');
-  if (f) f.addEventListener('submit', e => {
+  if (f) f.addEventListener('submit', async e => {
     e.preventDefault();
     const v = id => (document.getElementById(id).value || '').trim();
-    const note = document.getElementById('fnote');
-    if (!v('f-name') || !v('f-email') || !v('f-msg')) { note.hidden = false; note.textContent = f.dataset.req; return; }
-    const body = v('f-msg') + '\n\n' + v('f-name') + (v('f-company') ? ', ' + v('f-company') : '') + '\n' + v('f-email');
-    location.href = 'mailto:info@ekc-egypt.com?subject=' + encodeURIComponent(f.dataset.subj + ' – ' + v('f-name')) + '&body=' + encodeURIComponent(body);
-    note.hidden = false; note.textContent = f.dataset.ok;
+    const note = document.getElementById('fnote'), btn = f.querySelector('button[type=submit]');
+    const say = m => { note.hidden = false; note.textContent = m; };
+    if (!v('f-name') || !v('f-email') || !v('f-msg')) { say(f.dataset.req); return; }
+    if (f.querySelector('.hp') && f.querySelector('.hp').value) return;
+    const subject = f.dataset.subj + ' – ' + v('f-name');
+    btn.disabled = true; say(f.dataset.wait);
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/info@ekc-egypt.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: v('f-name'), company: v('f-company'), email: v('f-email'), message: v('f-msg'), _subject: subject, _replyto: v('f-email'), _template: 'table', _captcha: 'false' })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      say(f.dataset.ok); f.reset();
+    } catch (err) {
+      say(f.dataset.fail);
+      const body = v('f-msg') + '\n\n' + v('f-name') + (v('f-company') ? ', ' + v('f-company') : '') + '\n' + v('f-email');
+      location.href = 'mailto:info@ekc-egypt.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    } finally { btn.disabled = false; }
   });
 }
 
