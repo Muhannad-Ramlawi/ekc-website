@@ -304,3 +304,4 @@ form .btn{justify-self:start;grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){.wmap .arc,.pin .pulse{animation:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn[disabled]{opacity:.6;cursor:wait}
+.split + .wmap{margin-top:48px}

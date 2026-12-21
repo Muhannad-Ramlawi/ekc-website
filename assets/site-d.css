@@ -304,6 +304,7 @@ form .btn{justify-self:start;grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){.wmap .arc,.pin .pulse{animation:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn[disabled]{opacity:.6;cursor:wait}
+.split + .wmap{margin-top:48px}
 
 /* ===== Option D: corporate, light and photo-led, with a top bar, photo panels and rounded tiles ===== */
 .brand .wm,.ubar,.fcols{display:none}
@@ -449,3 +450,4 @@ body.v-d{background:#fff;font-size:15.5px}
 }
 .v-d .screen > .state{max-width:1040px;margin:clamp(56px,8vw,100px) auto;padding:0 var(--pad)}
 .v-d .screen > .acc{margin:0}
+.v-d .split + .wmap{margin-top:56px}
