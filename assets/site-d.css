@@ -441,3 +441,5 @@ body.v-d{background:#fff;font-size:15.5px}
  .v-d .fcols{grid-template-columns:1fr}
  .v-d .foot .pw{float:none;display:flex;margin-top:10px}
 }
+.v-d .screen > .state{max-width:1040px;margin:clamp(56px,8vw,100px) auto;padding:0 var(--pad)}
+.v-d .screen > .acc{margin:0}
