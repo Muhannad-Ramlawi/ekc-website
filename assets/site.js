@@ -74,7 +74,7 @@
     const note = document.getElementById('fnote');
     if (!v('f-name') || !v('f-email') || !v('f-msg')) { note.hidden = false; note.textContent = f.dataset.req; return; }
     const body = v('f-msg') + '\n\n' + v('f-name') + (v('f-company') ? ', ' + v('f-company') : '') + '\n' + v('f-email');
-    location.href = 'mailto:Info@ekc.net?subject=' + encodeURIComponent(f.dataset.subj + ' – ' + v('f-name')) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:info@ekc-egypt.com?subject=' + encodeURIComponent(f.dataset.subj + ' – ' + v('f-name')) + '&body=' + encodeURIComponent(body);
     note.hidden = false; note.textContent = f.dataset.ok;
   });
 }
