@@ -343,8 +343,12 @@ body.v-d{background:#fff;font-size:15.5px}
 .v-d .screen::before,.v-d .screen::after{display:none}
 .v-d .screen > *{margin-inline:var(--pad)}
 .v-d .sheet{display:block;max-width:none;margin:0 0 48px;padding:clamp(56px,9vw,120px) var(--pad) 48px;border:0;color:#fff;
- background:linear-gradient(90deg,rgba(19,24,36,.92),rgba(19,24,36,.55)),var(--bg,none) center/cover,var(--navy)}
-[dir=rtl] .v-d .sheet,.v-d[dir=rtl] .sheet{background:linear-gradient(270deg,rgba(19,24,36,.92),rgba(19,24,36,.55)),var(--bg,none) center/cover,var(--navy)}
+ background:var(--navy);position:relative;isolation:isolate;overflow:hidden}
+.v-d .sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,24,36,.92),rgba(19,24,36,.55))}
+[dir=rtl] .v-d .sheet::before{background:linear-gradient(270deg,rgba(19,24,36,.92),rgba(19,24,36,.55))}
+.v-d .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;max-width:none}
+.v-d .ap .bg{transition:transform 6s ease}
+.v-d .ap.on .bg{transform:scale(1.06)}
 .v-d .sheet .no{display:none}
 .v-d .sheet .eb,.v-d .sheet .eb a{color:var(--or);font-family:var(--head);font-weight:700;letter-spacing:.14em}
 .v-d .sheet h1{color:#fff;font-weight:700;font-size:clamp(30px,4vw,52px);max-width:22ch}
@@ -376,8 +380,8 @@ body.v-d{background:#fff;font-size:15.5px}
 /* home */
 .v-d.dark .screen{background:#fff;color:var(--ink)}
 .v-d .acc{display:flex;gap:6px;height:min(68vh,560px);margin:0}
-.v-d .ap{position:relative;flex:1;min-width:0;overflow:hidden;text-decoration:none;color:#fff;background:var(--bg) center/cover,var(--navy);transition:flex .7s cubic-bezier(.2,.7,.2,1)}
-.v-d .ap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,24,36,.15),rgba(19,24,36,.78))}
+.v-d .ap{position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;text-decoration:none;color:#fff;background:var(--navy);transition:flex .7s cubic-bezier(.2,.7,.2,1)}
+.v-d .ap::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,24,36,.15),rgba(19,24,36,.78))}
 .v-d .ap.on{flex:5}
 .v-d .ap .vt{position:absolute;inset:0;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font:800 17px var(--head);letter-spacing:.14em;text-transform:uppercase;transition:opacity .3s}
 [lang=ar] .v-d .ap .vt{transform:none;letter-spacing:0}
