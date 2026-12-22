@@ -551,3 +551,11 @@ body.v-d{background:var(--paper);font-size:16px}
 .v-d .ap .vt::before{content:"";position:absolute;inset-inline:16px;bottom:0;height:3px;background:var(--or);opacity:.9}
 @media (max-width:820px){.v-d .ap .vt,[lang=ar] .v-d .ap .vt{place-items:center start;padding:0 16px 0 56px}.v-d .ap .vt::before{display:none}}
 @media (max-width:820px){.v-d .ap.on{flex:none;height:380px}}
+/* footer: the other offices beside the head office */
+.v-d .fcols{grid-template-columns:1.15fr .7fr 1fr 1.25fr;gap:36px}
+.v-d .foff p{margin-bottom:12px;line-height:1.55}
+.v-d .foff b{display:block;color:#fff;font:600 13.5px var(--head);margin-bottom:2px}
+.v-d .foff .fph{display:block;margin-top:2px}
+@media (max-width:1100px){.v-d .fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.v-d .fcols{grid-template-columns:1fr}}
+[dir=rtl] .v-d .fph{direction:ltr;unicode-bidi:isolate;text-align:right}
